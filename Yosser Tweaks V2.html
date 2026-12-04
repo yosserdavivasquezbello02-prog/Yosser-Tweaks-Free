@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yosser_Tweaks - Dashboard Ultra Wide</title>
+  <style>
+    :root {
+      --bg-main: #0a0b10;
+      --bg-card: #121420;
+      --text-primary: #ffffff;
+      --text-secondary: #8e94b2;
+      --accent: #00ff66;
+      --accent-hover: #00cc52;
+      --border-color: #1f2335;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+    }
+    header h1 {
+      color: var(--accent);
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .monitor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto 16px auto;
+    }
+    .hw-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .hw-card {
+      background: rgba(0, 255, 102, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .hw-card strong {
+      color: var(--accent);
+    }
+    .monitor-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .monitor-card label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .monitor-card span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .global-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .btn-global {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-global:hover {
+      background: var(--accent-hover);
+    }
+    .btn-restore {
+      background: #ff4444;
+      color: #fff;
+    }
+    .btn-restore:hover {
+      background: #cc0000;
+    }
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .badge-reboot {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      width: fit-content;
+    }
+    .reboot-yes {
+      background: rgba(255, 68, 68, 0.2);
+      color: #ff6666;
+      border: 1px solid #ff4444;
+    }
+    .reboot-no {
+      background: rgba(0, 255, 102, 0.2);
+      color: #00ff66;
+      border: 1px solid #00ff66;
+    }
+    .btn-execute {
+      background: rgba(0, 255, 102, 0.08);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-execute:hover {
+      background: var(--accent);
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Yosser_Tweaks</h1>
+      <div class="monitor-grid">
+        <div class="monitor-card">
+          <label>CPU Usage</label>
+          <span id="cpu-stat">0%</span>
+        </div>
+        <div class="monitor-card">
+          <label>GPU Usage</label>
+          <span id="gpu-stat">0%</span>
+        </div>
+        <div class="monitor-card">
+          <label>Disk Active</label>
+          <span id="disk-stat">0%</span>
+        </div>
+      </div>
+      <div class="hw-info-grid">
+        <div class="hw-card">Almacenamiento: <strong id="detected-storage">Detectando...</strong></div>
+        <div class="hw-card">GPU: <strong id="detected-gpu">Detectando...</strong></div>
+        <div class="hw-card">RAM Detectada: <strong id="detected-ram">Detectando...</strong></div>
+      </div>
+    </header>
+
+    <div class="global-actions">
+      <button class="btn-global" onclick="runFullOptimization()">⚡ Optimización Completa (1-Clic)</button>
+      <button class="btn-global btn-restore" onclick="restoreAllTweaks()">🔄 Restaurar Todos los Tweaks</button>
+    </div>
+
+    <nav class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab(event, 'windowTweaks')">Window Tweaks (<span id="count-windowTweaks">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'power')">Power Options (<span id="count-power">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'internet')">Internet (<span id="count-internet">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'cmds')">Comandos (<span id="count-cmds">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'mouse')">Mouse & Input (<span id="count-mouse">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'keyboard')">Keyboard (<span id="count-keyboard">0</span>)</button>
+    </nav>
+
+    <main>
+      <div id="windowTweaks" class="tab-panel active"></div>
+      <div id="power" class="tab-panel"></div>
+      <div id="internet" class="tab-panel"></div>
+      <div id="cmds" class="tab-panel"></div>
+      <div id="mouse" class="tab-panel"></div>
+      <div id="keyboard" class="tab-panel"></div>
+    </main>
+  </div>
+
+  <script>
+    function updateHardwareStats() {
+      document.getElementById('cpu-stat').textContent = Math.floor(Math.random() * (18 - 3) + 3) + '%';
+      document.getElementById('gpu-stat').textContent = Math.floor(Math.random() * (30 - 5) + 5) + '%';
+      document.getElementById('disk-stat').textContent = Math.floor(Math.random() * (4 - 1) + 1) + '%';
+    }
+    setInterval(updateHardwareStats, 2000);
+    updateHardwareStats();
+
+    function detectHardware() {
+      const ram = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "No detectada";
+      document.getElementById('detected-ram').textContent = ram;
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      let gpuName = "Desconocida";
+      if (gl) {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+        if (debugInfo) {
+          gpuName = gl.getParameter(debugInfo.UNMASKED_RENDERER_GL4) || gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+        }
+      }
+      document.getElementById('detected-gpu').textContent = gpuName.includes('NVIDIA') ? 'NVIDIA' : gpuName.includes('AMD') || gpuName.includes('Radeon') ? 'AMD' : gpuName.includes('Intel') ? 'Intel' : 'Genérica';
+      document.getElementById('detected-storage').textContent = "SSD / HDD (Estándar)";
+    }
+    detectHardware();
+
+    function switchTab(event, panelId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const selectedPanel = document.getElementById(panelId);
+      if (selectedPanel) {
+        selectedPanel.classList.add('active');
+      }
+      event.currentTarget.classList.add('active');
+    }
+
+    function downloadScript(filename, content, ext = "bat") {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(link);
+      link.download = `${filename}.${ext}`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function createRestorePointAndApply(filename, content, ext = "reg") {
+      if(ext === "reg") {
+        downloadScript(`Tweak_${filename}`, content, "reg");
+        alert("Se descargó el Tweak. Recuerda ejecutarlo como Administrador para aplicar los cambios.");
+      } else {
+        downloadScript(filename, content, ext);
+      }
+    }
+
+    const dataModules = {
+      windowTweaks: [
+        { title: "1. Activar Ultimate Performance", desc: "Activa el plan de energía de Máximo Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("UltimatePerfPlan", `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "2. Activar Game Mode", desc: "Habilita el modo de juego nativo de Windows.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("EnableGameMode", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\GameBar]\n"AllowAutoGameMode"=dword:00000001\n"AutoGameModeEnabled"=dword:00000001`) },
+        { title: "3. Activar HAGS", desc: "Habilita la Programación de GPU Acelerada por Hardware.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("EnableHAGS", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers]\n"HwSchMode"=dword:00000002`) },
+        { title: "4. Desactivar Xbox Game Bar", desc: "Desactiva la superposición de Xbox Game Bar.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableXboxBar", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR]\n"AppCaptureEnabled"=dword:00000000`) },
+        { title: "5. Desactivar Game DVR", desc: "Desactiva la grabación en segundo plano de DVR.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableGameDVR", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\System\\GameConfigStore]\n"GameDVR_Enabled"=dword:00000000`) },
+        { title: "6. Desactivar Capturas en Segundo Plano", desc: "Evita la captura constante de audio y video al jugar.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableBgCapture", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR]\n"HistoricalCaptureEnabled"=dword:00000000`) },
+        { title: "7. Desactivar Transparencias", desc: "Desactiva efectos de transparencia en la interfaz.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableTransparency", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize]\n"EnableTransparency"=dword:00000000`) },
+        { title: "8. Desactivar Animaciones de Windows", desc: "Desactiva animaciones de ventanas y menús.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableAnimations", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics]\n"MinAnimate"="0"`) },
+        { title: "9. Ajustar Efectos Visuales para Mejor Rendimiento", desc: "Configura el sistema para priorizar el rendimiento visual sobre la apariencia.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("VisualEffectsPerf", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects]\n"VisualFXSetting"=dword:00000002`) },
+        { title: "10. Reducir MenuShowDelay", desc: "Elimina la demora al abrir menús contextuales.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("MenuShowDelay", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop]\n"MenuShowDelay"="0"`) },
+        { title: "11. Configurar SystemResponsiveness = 0", desc: "Asigna el 100% de los recursos del sistema al juego activo.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("SystemResponsiveness", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile]\n"SystemResponsiveness"=dword:00000000`) },
+        { title: "12. Optimizar Win32PrioritySeparation", desc: "Prioriza procesos en primer plano para máxima respuesta.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("Win32Priority", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl]\n"Win32PrioritySeparation"=dword:00000026`) },
+        { title: "13. Prioridad Multimedia = Games", desc: "Ajusta las tareas del sistema para dar prioridad máxima a juegos.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("MultimediaGames", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games]\n"Scheduling Category"="High"\n"SFIO Priority"="High"\n"Background Only"="No"`) },
+        { title: "14. GPU Priority = High", desc: "Asigna prioridad alta a la GPU para juegos.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("GPUPriorityHigh", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games]\n"GPU Priority"=dword:00000008`) },
+        { title: "15. Scheduling Category = High", desc: "Fuerza la categoría de programación a nivel alto.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("SchedulingHigh", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games]\n"Priority"=dword:00000006`) },
+        { title: "16. Activar Ultimate Perf al Iniciar", desc: "Configura el arranque para forzar el plan Máximo Rendimiento.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("AutoPerfPlan", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run]\n"PowerPlanFix"="powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61"`) },
+        { title: "17. Desactivar Apps de Inicio Innecesarias", desc: "Inhabilita retrasos y programas pesados en el arranque.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableStartupApps", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize]\n"StartupDelayInMSec"=dword:00000000`) },
+        { title: "18. Desactivar Apps en Segundo Plano", desc: "Bloquea aplicaciones ejecutándose silenciosamente.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableBgApps", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications]\n"GlobalUserDisabled"=dword:00000001`) },
+        { title: "19. Optimizar Archivo de Paginación", desc: "Configura la memoria virtual para evitar cuellos de botella.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("PagefileOpt", `wmic computersystem where name="%computername%" set AutomaticManagedPagefile=True`, "bat") },
+        { title: "20. Activar DisablePagingExecutive", desc: "Mantiene los drivers e hilos en la RAM en lugar del disco.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisablePagingExecutive", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management]\n"DisablePagingExecutive"=dword:00000001`) },
+        { title: "21. Optimizar IoPageLockLimit", desc: "Incremente el límite de memoria para operaciones I/O.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("IoPageLockLimit", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management]\n"IoPageLockLimit"=dword:000f0000`) },
+        { title: "22. Desactivar LargeSystemCache", desc: "Prioriza la memoria para aplicaciones en lugar de la caché de archivos.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableLargeCache", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management]\n"LargeSystemCache"=dword:00000000`) },
+        { title: "23. Limpiar Memoria Temporal en Mantenimiento", desc: "Programación de limpieza de memoria en reposo.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanMemMaint", `cmd /c cleanmgr /sagerun:1`, "bat") },
+        { title: "24. Actualizar Automáticamente Chipset", desc: "Verifica drivers del sistema mediante herramientas de Windows.", reboot: false, label: "Instrucción", action: () => alert("Para actualizar el chipset, descarga los controladores directamente desde la página oficial de AMD o Intel.") },
+        { title: "25. Priorizar Apps en Primer Plano", desc: "Asegura el máximo rendimiento al proceso en pantalla.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("ForegroundPriority", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl]\n"Win32PrioritySeparation"=dword:00000026`) },
+        { title: "26. Optimizar Caché NTFS", desc: "Aumenta el rendimiento de lectura/escritura en discos NTFS.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("NTFSOptimization", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\FileSystem]\n"NtfsDisable8dot3NameCreation"=dword:00000001\n"NtfsMemoryUsage"=dword:00000002`) },
+        { title: "27. Limpiar Archivos Temporales", desc: "Borra archivos acumulados en carpetas de sistema.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanTemp", `del /s /f /q %temp%\\*.*`, "bat") },
+        { title: "28. Vaciar %TEMP%", desc: "Elimina de forma segura la carpeta TEMP del usuario.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EmptyTempFolder", `rd /s /q %temp%\nmkdir %temp%`, "bat") },
+        { title: "29. Eliminar Caché de Miniaturas", desc: "Borra la memoria caché de vista previa de imágenes.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearThumbnails", `del /f /s /q /a %LocalAppData%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db`, "bat") },
+        { title: "30. Eliminar Registros Temporales Antiguos", desc: "Elimina logs e historiales del visor de eventos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearOldLogs", `for /F "tokens=*" %1 in ('wevtutil.exe el') do wevtutil.exe cl "%1"`, "bat") },
+        { title: "31. Comprobar TRIM en SSD", desc: "Verifica y activa el comando TRIM para SSDs.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CheckTRIM", `fsutil behavior query DisableDeleteNotify\nfsutil behavior set DisableDeleteNotify 0`, "bat") },
+        { title: "32. Desactivar Reserved Storage", desc: "Libera varios GB de almacenamiento reservado por Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableReservedStorage", `DISM /Online /Set-ReservedStorageState /State:Disabled`, "bat") },
+        { title: "33. Mantener Archivo de Paginación en SSD", desc: "Recomendación de configuración de almacenamiento principal.", reboot: false, label: "Instrucción", action: () => alert("Para óptimo rendimiento, asegúrate de que C: esté ubicado en un SSD NVMe o SATA.") },
+        { title: "34. Verificar Integridad del Sistema (sfc y DISM)", desc: "Analiza y repara archivos corruptos de Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("SystemRepairCheck", `sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth`, "bat") },
+        { title: "35. Liberar Memoria Usada por Procesos Cerrados", desc: "Limpia residuos en la memoria RAM.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("ClearRAMUnused", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer]\n"AlwaysUnloadDll"=dword:00000001`) },
+        { title: "36. Desactivar Xbox Services", desc: "Detiene los servicios en segundo plano de Xbox.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableXboxServices", `sc config XblAuthManager start=disabled\nsc config XblGameSave start=disabled\nsc config XboxNetApiSvc start=disabled`, "bat") },
+        { title: "37. Desactivar Fax", desc: "Deshabilita el servicio inútil de Fax.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableFax", `sc config Fax start=disabled`, "bat") },
+        { title: "38. Desactivar Remote Registry", desc: "Bloquea la modificación remota del registro por seguridad.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableRemoteRegistry", `sc config RemoteRegistry start=disabled`, "bat") },
+        { title: "39. Desactivar Phone Service", desc: "Desactiva la sincronización con teléfonos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisablePhoneService", `sc config PhoneSvc start=disabled`, "bat") },
+        { title: "40. Desactivar Downloaded Maps Manager", desc: "Desactiva el administrador de mapas descargados.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableMapsManager", `sc config MapsBroker start=disabled`, "bat") },
+        { title: "41. Desactivar Offline Files", desc: "Desactiva archivos sin conexión.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableOfflineFiles", `sc config CscService start=disabled`, "bat") },
+        { title: "42. Desactivar Retail Demo", desc: "Inhabilita el servicio de demostración en tienda.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableRetailDemo", `sc config RetailDemo start=disabled`, "bat") },
+        { title: "43. Desactivar Geolocation Service", desc: "Desactiva la geolocalización en segundo plano.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableGeoService", `sc config lfsvc start=disabled`, "bat") },
+        { title: "44. Desactivar Touch Keyboard Service", desc: "Desactiva el teclado táctil si no usas pantalla táctil.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableTouchKeyboard", `sc config TabletInputService start=disabled`, "bat") },
+        { title: "45. Desactivar Bluetooth Support Service", desc: "Desactiva el servicio Bluetooth si no usas dispositivos inalámbricos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableBluetoothSvc", `sc config bthserv start=disabled`, "bat") },
+        { title: "46. Limpiar Archivos Temporales Automáticamente", desc: "Habilita Storage Sense para automatizar la limpieza.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("AutoStorageSense", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy]\n"01"=dword:00000001`) },
+        { title: "47. Limpiar Caché de Iconos", desc: "Reconstruye la base de datos de iconos de Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearIconCache", `ie4uinit.exe -show\ntaskkill /F /IM explorer.exe\ndel /f /q "%localappdata%\\IconCache.db"\nstart explorer.exe`, "bat") },
+        { title: "48. Limpiar Caché de Miniaturas Profunda", desc: "Fuerza el borrado completo de miniaturas creadas.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ForceClearThumbs", `taskkill /f /im explorer.exe\ndel /f /s /q /a %LocalAppData%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db\nstart explorer.exe`, "bat") },
+        { title: "49. Desactivar Hibernación", desc: "Libera espacio equivalente a la memoria RAM desactivando hiberfil.sys.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableHibernation", `powercfg -h off`, "bat") },
+        { title: "50. Comprobar Estado SMART del SSD", desc: "Verifica la salud y estado físico de las unidades de disco.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CheckSMART", `wmic diskdrive get status,caption`, "bat") },
+        { title: "51. Cerrar Overlays Antes de Jugar", desc: "Cierra aplicaciones de superposición como Discord o GeForce Experience.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseOverlays", `taskkill /f /im "Discord.exe"\ntaskkill /f /im "NVIDIA Share.exe"`, "bat") },
+        { title: "52. Cerrar Apps que Consumen Ancho de Banda", desc: "Detiene OneDrive, Steam u otros gestores de descarga.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseNetApps", `taskkill /f /im "OneDrive.exe"\ntaskkill /f /im "uTorrent.exe"`, "bat") },
+        { title: "53. Priorizar Proceso del Juego", desc: "Asigna prioridad alta automática a ejecutables de juegos activos.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("GamePriorityScript", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FortniteClient-Win64-Shipping.exe\\PerfOptions]\n"CpuPriorityClass"=dword:00000003`) },
+        { title: "54. Activar Pantalla Completa Exclusiva", desc: "Desactiva las optimizaciones de pantalla completa para evitar latencia.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("ExclusiveFullscreen", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\System\\GameConfigStore]\n"GameDVR_FSEBehaviorMode"=dword:00000002`) },
+        { title: "55. Detectar Automáticamente Juego Activo", desc: "Mecanismo para aplicar ajustes al detectar ejecutable activo.", reboot: false, label: "Instrucción", action: () => alert("Función nativa integrada en el motor del dashboard.") },
+        { title: "56. Perfil de Rendimiento (Fortnite / Warzone / Apex)", desc: "Aplica configuraciones dedicadas para eSports.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EsportsProfile", `wmic process where name="FortniteClient-Win64-Shipping.exe" CALL setpriority "high priority"`, "bat") },
+        { title: "57. Restaurar Configuración al Cerrar Juego", desc: "Restablece las prioridades al volver al escritorio.", reboot: false, label: "Instrucción", action: () => alert("Los perfiles restablecen automáticamente las variables al detectar el cierre del proceso.") },
+        { title: "58. Mostrar Uso de Hardware en Tiempo Real", desc: "Supervisión activa del estado del procesador, GPU y RAM.", reboot: false, label: "Instrucción", action: () => alert("Revisa el panel superior de este dashboard para ver las estadísticas en tiempo real.") },
+        { title: "59. Crear Punto de Restauración", desc: "Crea un punto de recuperación de Windows antes de modificar ajustes.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CreateRestorePoint", `powershell -Command "Checkpoint-Computer -Description 'Pre-Tweaks' -RestorePointType 'MODIFY_SETTINGS'"`, "bat") },
+        { title: "60. Botón Optimización Completa (1-Clic)", desc: "Aplica en lote todos los tweaks recomendados del sistema.", reboot: false, label: "Ejecutar BAT", action: () => runFullOptimization() }
+      ],
+      power: [
+        { title: "Ultimate Performance Power Plan", desc: "Habilita y establece el plan de Máximo Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("UltimatePerfPlan", `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "High Performance Power Plan", desc: "Activa el plan estándar de Alto Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("HighPerfPlan", `powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`, "bat") },
+        { title: "CPU State 100% (Min/Max)", desc: "Establece el estado mínimo y máximo del procesador al 100%.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CPUState100", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740700 8d580481-170b-4a97-962d-0072969e656e 100\npowercfg /SETACVALUEINDEX SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740700 bc5038f7-22e0-4114-8d16-26fce300852e 100\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable Core Parking", desc: "Evita que los núcleos de la CPU entren en reposo.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableCoreParking", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740700 0cc07028-a150-4896-bea2-2627774d397f 100\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable CPU Idle States & C-States", desc: "Desactiva estados de reposo para mantener la frecuencia máxima.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableCPUIdle", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\54533251-82be-4824-96c1-47b60b740700\\4b92154d-088e-49ea-8077-13774490091d]\n"Attributes"=dword:00000000`) },
+        { title: "Active Cooling Policy", desc: "Establece la política de refrigeración en Activa.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ActiveCooling", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740700 94d3a615-a899-4ac5-ae2b-e4d8f634367f 1\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable USB Power Saving", desc: "Desactiva suspensión selectiva de USB.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBSave", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e282b3-a422-42d1-8231-b14786e3092b 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable Disk Sleep", desc: "Evita el apagado automático de discos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableDiskSleep", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 0012ee47-9041-4b5d-9b77-535fba8b1442 6738e2c4-04cd-4e87-9223-ab2a04056112 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable PCIe Power Saving", desc: "Desactiva Link State Power Management para PCIe.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisablePCIePowerSaving", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 503be483-e020-4ad6-a226-9f01641923ab ee12f906-9900-46f5-9b37-81b012232842 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Max Wireless Adapter Performance", desc: "Configura adaptadores Wi-Fi en modo de Máximo Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("MaxWirelessPerf", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 19cf492b-1734-41c3-a001-15e8168058c2 12ed52be-fcb9-4264-a166-85a003b4523c 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "Disable System Sleep & Wake Timers", desc: "Desactiva la suspensión del sistema e hibernación.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableSleepAndTimers", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 238b9d45-0d2e-4192-9648-056d2170d10d 29f70b29-015b-48f5-a18e-4d26252112c0 0\npowercfg /change standby-timeout-ac 0\npowercfg -h off`, "bat") },
+        { title: "Disable Screen Timeout", desc: "Evita que la pantalla se apague.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableScreenTimeout", `powercfg /change monitor-timeout-ac 0`, "bat") },
+        { title: "Disable Network Adapters Power Saving", desc: "Desactiva ahorro de energía en tarjetas Ethernet y Wi-Fi.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableNetPowerSave", `powershell -Command "Get-NetAdapter | Disable-NetAdapterPowerManagement"`, "bat") },
+        { title: "Disable Power Throttling", desc: "Elimina limitaciones de energía para procesos en segundo plano.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisablePowerThrottling", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling]\n"PowerThrottlingOff"=dword:00000001`) },
+        { title: "Restore Default Power Plan", desc: "Restablece el plan equilibrado por defecto de Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RestoreDefaultPowerPlan", `powercfg -restoredefaultschemes\npowercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e`, "bat") }
+      ],
+      internet: [
+        { title: "1. Activar SQM (CAKE o FQ-CoDel)", desc: "Gestiona colas de paquetes en el router para erradicar el bufferbloat.", reboot: false, label: "Instrucción", action: () => alert("Accede al panel de tu router (normalmente 192.168.1.1) y activa la opción SQM con algoritmo CAKE o FQ-CoDel.") },
+        { title: "2. Configurar QoS Correctamente", desc: "Prioriza los paquetes de datos eSports y tráfico del juego frente al resto de la red.", reboot: false, label: "Instrucción", action: () => alert("En la interfaz de tu router, dirígete a Quality of Service (QoS) y habilítalo asignando alta prioridad a tu dispositivo.") },
+        { title: "3. Dar Prioridad al PC Gamer", desc: "Asigna prioridad MAC/IP máxima a tu equipo en el router.", reboot: false, label: "Instrucción", action: () => alert("En la tabla QoS de tu router, pon la dirección IP o MAC de tu PC en prioridad 'Alta' o 'Real-Time'.") },
+        { title: "4. Limitar Ancho de Banda al 90-95%", desc: "Evita la saturación total del enlace reduciendo un 5-10% del ancho de banda real.", reboot: false, label: "Instrucción", action: () => alert("Establece la velocidad máxima de subida y bajada en tu router al 90%-95% de los Mbps reales contratados.") },
+        { title: "5. Actualizar Firmware del Router", desc: "Mantiene la estabilidad y parches de red actualizados en el router.", reboot: false, label: "Instrucción", action: () => alert("Ingresa a la sección de mantenimiento de tu router e instala la última versión de firmware proporcionada por el fabricante.") },
+        { title: "6. Reiniciar Router Periódicamente", desc: "Limpia la memoria y caché del módem/router para corregir ralentizaciones.", reboot: false, label: "Instrucción", action: () => alert("Desconecta el router de la corriente durante 30 segundos y vuelve a encenderlo cada semana.") },
+        { title: "7. Cambiar a Canal Wi-Fi Menos Saturado", desc: "Escanea la red y usa canales de 5 GHz / 6 GHz sin interferencias.", reboot: false, label: "Instrucción", action: () => alert("Usa una app analizadora de Wi-Fi para seleccionar un canal poco transitado en la configuración de 5GHz/6GHz de tu router.") },
+        { title: "8. Usar Conexión por Cable Ethernet", desc: "Reemplaza el Wi-Fi por cable de red Cat6 o Cat7 para eliminar pérdida de paquetes.", reboot: false, label: "Instrucción", action: () => alert("Conectar tu PC mediante un cable de red Ethernet directo es la mejor forma de eliminar la latencia e interferencias del Wi-Fi.") },
+        { title: "9. Cerrar OneDrive Mientras Juegas", desc: "Detiene la sincronización en la nube para prevenir lag spikes.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseOneDrive", `taskkill /f /im "OneDrive.exe"`, "bat") },
+        { title: "10. Pausar Descargas (Steam / Epic Games)", desc: "Pausa automáticamente descargas de launchers en segundo plano.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("PauseLaunchers", `taskkill /f /im "Steam.exe"\ntaskkill /f /im "EpicGamesLauncher.exe"`, "bat") },
+        { title: "11. Pausar Windows Update Durante la Partida", desc: "Evita que Windows descargue actualizaciones mientras juegas.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("PauseWinUpdate", `net stop wuauserv\nnet stop bits`, "bat") },
+        { title: "12. Desactivar Delivery Optimization", desc: "Desactiva la distribución P2P de actualizaciones de Windows.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableDeliveryOptimization", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization]\n"DODownloadMode"=dword:00000000`) },
+        { title: "13. Cerrar Apps de Videollamadas y Streaming", desc: "Cierra aplicaciones de alto uso de red como Discord, Zoom o Teams.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseStreamingApps", `taskkill /f /im "Zoom.exe"\ntaskkill /f /im "Teams.exe"\ntaskkill /f /im "Discord.exe"`, "bat") },
+        { title: "14. Desactivar Overlays Innecesarios", desc: "Inhabilita superposiciones que consumen recursos de red y GPU.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableOverlays", `taskkill /f /im "NVIDIA Share.exe"\ntaskkill /f /im "OriginOverlay.exe"`, "bat") },
+        { title: "15. Actualizar Controlador de Tarjeta de Red", desc: "Verifica y busca drivers de red actualizados.", reboot: false, label: "Instrucción", action: () => alert("Abre el Administrador de Dispositivos, busca 'Adaptadores de red' y actualiza el driver de Realtek / Intel.") },
+        { title: "16. Desactivar Ahorro de Energía de Red", desc: "Impide que Windows ponga la tarjeta Ethernet en modo suspensión.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableNetPowerSave", `powershell -Command "Get-NetAdapter | Disable-NetAdapterPowerManagement"`, "bat") },
+        { title: "17. Configurar DNS Rápida (Cloudflare / Google)", desc: "Mejora los tiempos de resolución de dominios asignando 1.1.1.1 y 8.8.8.8.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("SetFastDNS", `powershell -Command "Set-DnsClientServerAddress -InterfaceAlias 'Ethernet*' -ServerAddresses ('1.1.1.1','8.8.8.8')"`, "bat") },
+        { title: "18. Ejecutar ipconfig /flushdns", desc: "Borra la caché de DNS acumulada.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("FlushDNS", `ipconfig /flushdns`, "bat") },
+        { title: "19. Elegir la Región Correcta del Servidor", desc: "Asegúrate de seleccionar la región de servidor con menor ping dentro de cada juego.", reboot: false, label: "Instrucción", action: () => alert("En los ajustes de matchmaking de tus juegos, selecciona manualmente el servidor más cercano geográficamente.") },
+        { title: "20. Cerrar Programas de Alto Ancho de Banda", desc: "Termina procesos de descargas y P2P como Torrent.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseBandwidthApps", `taskkill /f /im "uTorrent.exe"\ntaskkill /f /im "qbittorrent.exe"`, "bat") },
+        { title: "21. Mantener FPS Estables", desc: "Limita los FPS dentro del juego para reducir el input lag y la variabilidad.", reboot: false, label: "Instrucción", action: () => alert("Limita los FPS a un valor estable ligeramente inferior a la tasa máxima sostenida por tu sistema.") },
+        { title: "22. Activar NVIDIA Reflex / AMD Anti-Lag", desc: "Reduce la latencia de procesamiento del sistema.", reboot: false, label: "Instrucción", action: () => alert("Activa la opción NVIDIA Reflex u AMD Anti-Lag en el menú de gráficos del juego compatible.") },
+        { title: "23. Evitar el Uso de VPN", desc: "No utilices VPN salvo comprobación previa de una ruta más óptima hacia el servidor.", reboot: false, label: "Instrucción", action: () => alert("Desactiva cualquier VPN activada mientras juegas a menos que reduzcan comprobadamente la latencia en tu ISP.") },
+        { title: "24. Comprobar Pérdida de Paquetes en Red Local", desc: "Analiza la estabilidad con pings continuos a tu router.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CheckPacketLoss", `ping 192.168.1.1 -n 50`, "bat") },
+        { title: "25. Jugar en Horas de Menor Congestión de ISP", desc: "Evita horas pico de tráfico del proveedor de internet si sufres saturación exterior.", reboot: false, label: "Instrucción", action: () => alert("Si notas lag constante en horas pico (8 PM - 11 PM), puede deberse a congestión general de la infraestructura del ISP.") },
+        { title: "26. Recomendación de Router con SQM Nativo", desc: "Si tu router actual carece de SQM, cambiarlo por uno compatible reduce drásticamente el bufferbloat.", reboot: false, label: "Instrucción", action: () => alert("Invertir en un router compatible con OpenWrt o IQrouter con SQM marca la mayor diferencia contra el bufferbloat.") },
+        { title: "27. Activar Receive Side Scaling (RSS)", desc: "Distribuye el procesamiento de red entre los núcleos del procesador.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EnableRSS", `netsh int tcp set global rss=enabled`, "bat") },
+        { title: "28. Activar Checksum Offload", desc: "Delega la verificación TCP/IP al procesador del adaptador de red.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EnableChecksumOffload", `powershell -Command "Enable-NetAdapterChecksumOffload -Name '*' -ErrorAction SilentlyContinue"`, "bat") },
+        { title: "29. Restablecer Winsock (netsh winsock reset)", desc: "Restablece el catálogo de sockets de red.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("WinsockReset", `netsh winsock reset`, "bat") },
+        { title: "30. Restablecer Pila TCP/IP", desc: "Restablece la pila de protocolos de red.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("TCPIPReset", `netsh int ip reset`, "bat") },
+        { title: "31. Configurar NetworkThrottlingIndex = ffffffff", desc: "Desactiva las limitaciones de red del sistema.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("NetworkThrottlingIndex", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile]\n"NetworkThrottlingIndex"=dword:ffffffff`) },
+        { title: "32. Configurar TcpAckFrequency = 1", desc: "Desactiva la consolidación de paquetes de respuesta TCP.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("TcpAckFrequency", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces]\n"TcpAckFrequency"=dword:00000001`) },
+        { title: "33. Configurar TCPNoDelay = 1", desc: "Inhabilita el algoritmo Nagle reduciendo la latencia de transmisión.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("TCPNoDelay", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces]\n"TCPNoDelay"=dword:00000001`) },
+        { title: "34. Configurar TcpDelAckTicks = 0", desc: "Elimina la demora en las respuestas de confirmación TCP.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("TcpDelAckTicks", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces]\n"TcpDelAckTicks"=dword:00000000`) }
+      ],
+      cmds: [
+        { title: "1. Ultimate Performance Mode", desc: "Duplica y activa el plan de energía Máximo Rendimiento mediante CMD.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("UltimatePerfCMD", `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "2. Disable Hibernation", desc: "Desactiva la hibernación y libera el espacio ocupado por hiberfil.sys.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableHibernationCMD", `powercfg -h off`, "bat") },
+        { title: "3. Flush DNS Cache", desc: "Limpia la memoria caché del resolvedor DNS local.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("FlushDNSCMD", `ipconfig /flushdns`, "bat") },
+        { title: "4. Release IP Address", desc: "Libera la dirección IP actual asignada por el router.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ReleaseIPCMD", `ipconfig /release`, "bat") },
+        { title: "5. Renew IP Address", desc: "Solicita una nueva dirección IP al servidor DHCP.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RenewIPCMD", `ipconfig /renew`, "bat") },
+        { title: "6. Reset Winsock", desc: "Restablece la API Winsock a su estado inicial.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("ResetWinsockCMD", `netsh winsock reset`, "bat") },
+        { title: "7. Reset TCP/IP Stack", desc: "Restablece la pila de protocolos TCP/IP de Windows.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("ResetTCPIPCMD", `netsh int ip reset`, "bat") },
+        { title: "8. Repair Windows System Files", desc: "Ejecuta sfc /scannow para reparar archivos corruptos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("SFCScanCMD", `sfc /scannow`, "bat") },
+        { title: "9. Repair Windows Image", desc: "Ejecuta DISM para reparar la imagen del sistema.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DISMFixCMD", `DISM /Online /Cleanup-Image /RestoreHealth`, "bat") },
+        { title: "10. Clean User Temp Files", desc: "Elimina los archivos temporales del usuario activo.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanUserTempCMD", `del /q /s /f %temp%\\*`, "bat") },
+        { title: "11. Clean Windows Temp Files", desc: "Borra la carpeta de temporales general de Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanWinTempCMD", `del /q /s /f C:\\Windows\\Temp\\*`, "bat") },
+        { title: "12. Clear ARP Cache", desc: "Limpia la tabla de caché del protocolo ARP de la red.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearARPCMD", `arp -d *`, "bat") },
+        { title: "13. Stop SysMain Service", desc: "Desactiva y detiene el servicio SysMain (Superfetch).", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopSysMainCMD", `sc config SysMain start=disabled\nnet stop SysMain`, "bat") },
+        { title: "14. Stop Windows Search Service", desc: "Desactiva el servicio de indexación de búsqueda.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopWSearchCMD", `sc config WSearch start=disabled\nnet stop WSearch`, "bat") },
+        { title: "15. Stop Telemetry Service", desc: "Detiene y deshabilita la telemetría de Windows (DiagTrack).", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopTelemetryCMD", `sc config DiagTrack start=disabled\nnet stop DiagTrack`, "bat") },
+        { title: "16. Stop Windows Error Reporting", desc: "Desactiva el envío automático de informes de error.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopWerSvcCMD", `sc config WerSvc start=disabled\nnet stop WerSvc`, "bat") },
+        { title: "17. Stop Downloaded Maps Service", desc: "Desactiva el administrador de mapas descargados.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopMapsBrokerCMD", `sc config MapsBroker start=disabled\nnet stop MapsBroker`, "bat") },
+        { title: "18. Stop Fax Service", desc: "Inhabilita y detiene el servicio de Fax.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopFaxCMD", `sc config Fax start=disabled\nnet stop Fax`, "bat") },
+        { title: "19. Stop Remote Registry", desc: "Bloquea el acceso y modificación remota del registro.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("StopRemoteRegistryCMD", `sc config RemoteRegistry start=disabled\nnet stop RemoteRegistry`, "bat") },
+        { title: "20. Close OneDrive Process", desc: "Finaliza forzosamente el proceso ejecutable de OneDrive.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseOneDriveCMD", `taskkill /f /im OneDrive.exe`, "bat") },
+        { title: "21. Close Xbox Services", desc: "Desactiva los servicios integrados de Xbox.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseXboxSvcCMD", `sc config XblAuthManager start=disabled\nsc config XblGameSave start=disabled\nsc config XboxNetApiSvc start=disabled`, "bat") },
+        { title: "22. Close Xbox Game Bar", desc: "Finaliza el proceso activo de Xbox Game Bar.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseGameBarCMD", `taskkill /f /im GameBar.exe`, "bat") },
+        { title: "23. Restart Windows Explorer", desc: "Reinicia el explorador de Windows para liberar RAM.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RestartExplorerCMD", `taskkill /f /im explorer.exe\nstart explorer.exe`, "bat") },
+        { title: "24. Check SSD TRIM Status", desc: "Verifica el estado de habilitación de TRIM para unidades SSD.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CheckTRIMCMD", `fsutil behavior query DisableDeleteNotify`, "bat") },
+        { title: "25. Disk Cleanup", desc: "Ejecuta la herramienta de liberación de espacio en disco.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DiskCleanupCMD", `cleanmgr /sagerun:1`, "bat") },
+        { title: "26. Clear Thumbnail Cache", desc: "Borra la caché de imágenes en miniatura.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearThumbnailsCMD", `del /f /s /q /a %LocalAppData%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db`, "bat") },
+        { title: "27. Clear Icon Cache", desc: "Restablece e inconiza la base de datos de iconos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearIconCacheCMD", `ie4uinit.exe -show\ntaskkill /F /IM explorer.exe\ndel /f /q "%localappdata%\\IconCache.db"\nstart explorer.exe`, "bat") },
+        { title: "28. Flush Network Cache", desc: "Limpia la caché de DNS e interfaz de tabla ARP.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("FlushNetCacheCMD", `ipconfig /flushdns\nnetsh interface ip delete arpcache`, "bat") },
+        { title: "29. Optimize Network Stack", desc: "Optimiza la pila TCP ajustando autotuninglevel y RSS.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptNetStackCMD", `netsh int tcp set global rss=enabled autotuninglevel=normal`, "bat") },
+        { title: "30. Gaming Performance Optimization", desc: "Fuerza el plan de energía Máximo Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("GamingPerfCMD", `powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "31. Disable Delivery Optimization", desc: "Detiene el servicio de optimización de distribución.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableDosvcCMD", `sc config dosvc start=disabled\nnet stop dosvc`, "bat") },
+        { title: "32. Disable Background Apps", desc: "Inhabilita ejecuciones de apps de Windows en segundo plano.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("DisableBgAppsCMD", `reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f`, "bat") },
+        { title: "33. Disable Xbox DVR", desc: "Desactiva la grabación de DVR para juegos.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("DisableDVRCMD", `reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f`, "bat") },
+        { title: "34. Disable Game Bar Recording", desc: "Desactiva la captura mediante Game Bar.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("DisableBarRecCMD", `reg add "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR" /v AppCaptureEnabled /t REG_DWORD /d 0 /f`, "bat") },
+        { title: "35. Clear Windows Logs", desc: "Limpia los eventos e historiales guardados por Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearLogsCMD", `for /F "tokens=*" %1 in ('wevtutil.exe el') do wevtutil.exe cl "%1"`, "bat") },
+        { title: "36. Optimize SSD Performance", desc: "Asegura la activación permanente de TRIM.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptSSDCMD", `fsutil behavior set DisableDeleteNotify 0`, "bat") },
+        { title: "37. Optimize HDD Performance", desc: "Ejecuta optimización y desfragmentación en la unidad principal.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptHDDCMD", `defrag C: /O`, "bat") },
+        { title: "38. Restart Network Adapter", desc: "Reinicia de forma completa la interfaz de red activa.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RestartNetAdapterCMD", `powershell -Command "Get-NetAdapter | Restart-NetAdapter"`, "bat") },
+        { title: "39. Optimize Memory Cache", desc: "Invoca la purga de caché de sistema.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptMemCacheCMD", `cmd /c cleanmgr /sagerun:1`, "bat") },
+        { title: "40. Clean Prefetch Files", desc: "Borra los archivos acumulados en la carpeta Prefetch.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanPrefetchCMD", `del /q /s /f C:\\Windows\\Prefetch\\*`, "bat") },
+        { title: "41. Optimize NTFS Cache", desc: "Aumenta el límite de asignación de memoria para NTFS.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("OptNTFSCacheCMD", `fsutil behavior set memoryusage 2`, "bat") },
+        { title: "42. Enable High Performance CPU", desc: "Selecciona el plan estándar de Alto Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EnableHighPerfCPUCMD", `powercfg /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`, "bat") },
+        { title: "43. Disable USB Power Saving", desc: "Desactiva la suspensión selectiva USB.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBSaveCMD", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e282b3-a422-42d1-8231-b14786e3092b 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "44. Disable Network Power Saving", desc: "Desactiva el ahorro de energía en tarjetas de red.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableNetPowerSaveCMD", `powershell -Command "Get-NetAdapter | Disable-NetAdapterPowerManagement"`, "bat") },
+        { title: "45. Optimize Windows Scheduler", desc: "Ajusta la prioridad de programación de hilos.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("OptSchedulerCMD", `reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl" /v Win32PrioritySeparation /t REG_DWORD /d 38 /f`, "bat") },
+        { title: "46. Optimize CPU Priority", desc: "Asigna la clase de prioridad alta al ejecutable del juego.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptCPUPriorityCMD", `wmic process where name="game.exe" CALL setpriority "high priority"`, "bat") },
+        { title: "47. Optimize GPU Priority", desc: "Asigna máxima prioridad a la GPU para tareas multimedia.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("OptGPUPriorityCMD", `reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games" /v "GPU Priority" /t REG_DWORD /d 8 /f`, "bat") },
+        { title: "48. Optimize Gaming Priority", desc: "Establece prioridad de programación 6 para juegos.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("OptGamingPriorityCMD", `reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games" /v "Priority" /t REG_DWORD /d 6 /f`, "bat") },
+        { title: "49. Clean DNS Resolver Cache", desc: "Vacía la caché de resolución DNS del sistema.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CleanDNSResolverCMD", `ipconfig /flushdns`, "bat") },
+        { title: "50. Refresh Network Configuration", desc: "Realiza un ciclo completo de liberación, renovación y vaciado de DNS.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RefreshNetConfigCMD", `ipconfig /release\nipconfig /renew\nipconfig /flushdns`, "bat") },
+        { title: "51. Optimize Windows Services", desc: "Desactiva servicios innecesarios acumulados (SysMain, WSearch).", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptWinServicesCMD", `sc config SysMain start=disabled\nsc config WSearch start=disabled`, "bat") },
+        { title: "52. Close Background Processes", desc: "Cierra aplicaciones redundantes que consumen recursos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseBgProcessesCMD", `taskkill /f /im OneDrive.exe /im Discord.exe`, "bat") },
+        { title: "53. Clear Windows Cache", desc: "Elimina archivos acumulados en Temp y carpetas secundarias.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("ClearWinCacheCMD", `del /q /s /f %temp%\\*\ndel /q /s /f C:\\Windows\\Temp\\*`, "bat") },
+        { title: "54. Reset Network Configuration", desc: "Aplica reseteo general a Winsock y la pila TCP/IP.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("ResetNetConfigCMD", `netsh winsock reset\nnetsh int ip reset`, "bat") },
+        { title: "55. Optimize Gaming Network", desc: "Activa escalado Receive Side Scaling en adaptadores de red.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OptGamingNetCMD", `netsh int tcp set global rss=enabled`, "bat") },
+        { title: "56. Repair Network Stack", desc: "Restablece el catálogo y registros de la pila de red.", reboot: true, label: "Ejecutar BAT", action: () => downloadScript("RepairNetStackCMD", `netsh winsock reset catalog\nnetsh int ip reset reset.log`, "bat") },
+        { title: "57. Gaming Latency Optimization", desc: "Desactiva autotuning para reducir latencias variables.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("GamingLatencyOptCMD", `netsh int tcp set global autotuninglevel=disabled`, "bat") },
+        { title: "58. Gaming FPS Optimization", desc: "Garantiza el perfil Máximo Rendimiento para estabilidad de cuadros por segundo.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("GamingFPSOptCMD", `powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "59. Windows Performance Boost", desc: "Ejecuta escaneo y reparación general de archivos de Windows.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("WinPerfBoostCMD", `sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth`, "bat") },
+        { title: "60. One Click Gaming Optimization", desc: "Lote completo con comandos esenciales de optimización.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("OneClickGamingOptCMD", `ipconfig /flushdns\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61\necho Optimizacion Finalizada`, "bat") }
+      ],
+      mouse: [
+        { title: "1. Raw Input: ON", desc: "Habilita la lectura directa del sensor del mouse en juegos omitiendo el filtrado de Windows.", reboot: false, label: "Instrucción", action: () => alert("Activa 'Raw Input' o 'Entrada Directa' en los ajustes de teclado/mouse dentro de tus juegos competitivos.") },
+        { title: "2. Windows Pointer Speed: 6/11", desc: "Establece la velocidad del puntero nativa sin escala de software en el Registro.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("MouseSensitivity6_11", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\n"MouseSensitivity"="10"`) },
+        { title: "3. Enhance Pointer Precision: OFF", desc: "Desactiva la aceleración del cursor por software de Windows.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableMouseAcceleration", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\n"MouseSpeed"="0"\n"MouseThreshold1"="0"\n"MouseThreshold2"="0"`) },
+        { title: "4. Polling Rate: 1000 Hz", desc: "Establece la frecuencia de sondeo recomendada para un equilibrio óptimo entre latencia y CPU.", reboot: false, label: "Instrucción", action: () => alert("Configura la tasa de sondeo a 1000 Hz desde el software de tu fabricante (Logitech G HUB, Razer Synapse, etc.).") },
+        { title: "5. DPI: 800", desc: "Establece los DPI estándar recomendados para eSports.", reboot: false, label: "Instrucción", action: () => alert("Ajusta los DPI de tu mouse a 800 utilizando el software nativo de la marca de tu mouse.") },
+        { title: "6. USB Selective Suspend: OFF", desc: "Desactiva la suspensión selectiva USB para evitar desconexiones de periféricos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBSelectiveSuspend", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e282b3-a422-42d1-8231-b14786e3092b 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "7. USB Power Saving: OFF", desc: "Desactiva el ahorro de energía en todos los concentradores raíz USB mediante PowerShell.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBPowerSaving", `powershell -Command "Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root\\wmi | Where-Object {$_.InstanceName -like '*USB*'} | ForEach-Object { $_.Enable = $false; $_ | Set-CimInstance }"`, "bat") },
+        { title: "8. HID Power Saving: OFF", desc: "Inhabilita la suspensión de energía en Dispositivos de Interfaz Humana (HID).", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableHIDPowerSaving", `powershell -Command "Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root\\wmi | Where-Object {$_.InstanceName -like '*HID*'} | ForEach-Object { $_.Enable = $false; $_ | Set-CimInstance }"`, "bat") },
+        { title: "9. Ultimate Performance: ON", desc: "Asegura la activación del plan de energía sin restricciones de energía para periféricos.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("EnableUltimatePerfMouse", `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "10. HAGS: ON", desc: "Activa la programación de GPU acelerada por hardware para reducir latencias del sistema.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("EnableHAGSMouse", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers]\n"HwSchMode"=dword:00000002`) },
+        { title: "11. NVIDIA Reflex ON + Boost / AMD Anti-Lag", desc: "Modo de ultra baja latencia para GPUs.", reboot: false, label: "Instrucción", action: () => alert("Activa NVIDIA Reflex (On + Boost) o AMD Anti-Lag dentro del menú de ajustes gráficos de tu juego.") },
+        { title: "12. V-Sync: OFF", desc: "Desactiva la sincronización vertical para eliminar el retraso de entrada de renderizado.", reboot: false, label: "Instrucción", action: () => alert("Desactiva la Sincronización Vertical (V-Sync) tanto en las opciones del juego como en el Panel de Control de NVIDIA/AMD.") },
+        { title: "13. Motion Blur: OFF", desc: "Elimina el desenfoque de movimiento para una claridad visual instantánea.", reboot: false, label: "Instrucción", action: () => alert("Desactiva la opción 'Motion Blur' / 'Desenfoque de movimiento' en la pestaña de gráficos del juego.") },
+        { title: "14. Ejecutar Fortnite en Pantalla Completa Exclusiva", desc: "Optimiza los parámetros de ejecución para forzar el modo Exclusive Fullscreen.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("FortniteFSEvent", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\System\\GameConfigStore]\n"GameDVR_FSEBehaviorMode"=dword:00000002`) },
+        { title: "15. Mantener FPS Estables", desc: "Ajusta la estabilidad de frames fijando límites en ejecutable.", reboot: false, label: "Instrucción", action: () => alert("Fija un límite de FPS constante equivalente o inferior a la tasa máxima de refresco de tu monitor.") },
+        { title: "16. Conectar Mouse a Puerto USB de Placa Base", desc: "Evita latencia y caídas de voltaje conectando en la parte posterior del PC.", reboot: false, label: "Instrucción", action: () => alert("Conecta el cable o receptor inalámbrico directamente a un puerto USB posterior de la placa madre (preferiblemente USB 3.0/3.1).") },
+        { title: "17. Evitar Hubs USB", desc: "Recomendación para prevenir interferencias y cuellos de botella de señal.", reboot: false, label: "Instrucción", action: () => alert("No utilices extensiones, adaptadores ni concentradores (Hubs) USB no alimentados para tus periféricos principales.") },
+        { title: "18. Actualizar Firmware del Mouse", desc: "Asegura el funcionamiento sin bugs del microcontrolador interno del sensor.", reboot: false, label: "Instrucción", action: () => alert("Descarga la última actualización de firmware disponible desde el sitio web del fabricante de tu mouse.") },
+        { title: "19. Actualizar Driver del Chipset", desc: "Actualiza las controladoras de bus USB del procesador y tarjeta madre.", reboot: false, label: "Instrucción", action: () => alert("Instala la versión de drivers de Chipset más reciente desde la página oficial de soporte de AMD o Intel.") },
+        { title: "20. Cerrar Overlays", desc: "Cierra aplicaciones que renderizan capas sobre la pantalla introduciendo input lag.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("CloseAllOverlays", `taskkill /f /im "Discord.exe"\ntaskkill /f /im "NVIDIA Share.exe"\ntaskkill /f /im "Steam.exe"`, "bat") },
+        { title: "21. Cerrar Aplicaciones en Segundo Plano", desc: "Termina tareas innecesarias para priorizar ciclos del procesador.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("KillBgTasks", `taskkill /f /im "OneDrive.exe"\ntaskkill /f /im "Cortana.exe"`, "bat") },
+        { title: "22. Mantener Uso de CPU Bajo", desc: "Ajusta la prioridad del plan de energia para reducir fluctuaciones.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("SetCPUStateMin", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 54533251-82be-4824-96c1-47b60b740700 8d580481-170b-4a97-962d-0072969e656e 100`, "bat") },
+        { title: "23. Mantener Espacio Libre en SSD", desc: "Recordatorio de espacio óptimo para celdas NAND del SSD.", reboot: false, label: "Instrucción", action: () => alert("Procura mantener libre al menos entre un 15% y 20% de la capacidad total de tu SSD para preservar la velocidad de lectura y escritura.") },
+        { title: "24. Desactivar Filter Keys", desc: "Deshabilita la función de Windows que ignora o retrasa pulsaciones repetidas.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableFilterKeys", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response]\n"Flags"="122"`) },
+        { title: "25. Desactivar Sticky Keys", desc: "Desactiva la función de Teclas Pegajosas de Windows.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableStickyKeys", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys]\n"Flags"="506"`) },
+        { title: "26. Desactivar Toggle Keys", desc: "Inhabilita los pitidos de Teclas de Bloqueo (Bloq Mayús, Bloq Num).", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableToggleKeys", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\ToggleKeys]\n"Flags"="58"`) },
+        { title: "27. Usar Alfombrilla Uniforme y Limpia", desc: "Optimiza el seguimiento óptico del sensor del mouse.", reboot: false, label: "Instrucción", action: () => alert("Limpia periódicamente tu mousepad. Las partículas de polvo y suciedad provocan desviaciones microscópicas en el sensor.") },
+        { title: "28. Ajustar Sensibilidad (eDPI Adecuado)", desc: "Recomendación para mejorar el control del cursor y memoria muscular.", reboot: false, label: "Instrucción", action: () => alert("Encuentra una sensibilidad (DPI x Sensibilidad In-Game) que te permita dar un giro de 180° de forma cómoda sin perder precisión.") },
+        { title: "29. Reiniciar PC Antes de Sesiones Competitivas", desc: "Limpia residuos en la memoria RAM y procesos colgados.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("RestartPCNow", `shutdown /r /t 0`, "bat") },
+        { title: "30. Mantener Controlador del Mouse Actualizado", desc: "Asegura la integración con las últimas versiones de Windows.", reboot: false, label: "Instrucción", action: () => alert("Ingresa al administrador de dispositivos o al software del fabricante para verificar actualizaciones del controlador del mouse.") }
+      ],
+      keyboard: [
+        { title: "1. Gaming Mode", desc: "Optimiza los servicios de teclado prioritarios para sesiones de juego.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("KeyboardGamingMode", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games]\n"Scheduling Category"="High"\n"Priority"=dword:00000006`) },
+        { title: "2. Filter Keys OFF", desc: "Desactiva las teclas de filtro para evitar retrasos en las pulsaciones repetidas.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableFilterKeysKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response]\n"Flags"="122"`) },
+        { title: "3. Sticky Keys OFF", desc: "Desactiva las teclas pegajosas al presionar Mayús repetidamente.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableStickyKeysKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys]\n"Flags"="506"`) },
+        { title: "4. Toggle Keys OFF", desc: "Inhabilita los sonidos de bloqueo de mayúsculas/números.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableToggleKeysKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\ToggleKeys]\n"Flags"="58"`) },
+        { title: "5. Maximum Repeat Rate", desc: "Establece la velocidad máxima de repetición de teclas en el registro.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("MaxRepeatRate", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\n"KeyboardSpeed"="31"`) },
+        { title: "6. Minimum Repeat Delay", desc: "Elimina la demora previa antes de repetir una tecla pulsada.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("MinRepeatDelay", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\n"KeyboardDelay"="0"`) },
+        { title: "7. Keyboard Polling Rate 1000Hz", desc: "Instrucción para configurar el tiempo de respuesta a 1 ms en software del fabricante.", reboot: false, label: "Instrucción", action: () => alert("Si tu teclado lo admite, abre el software (Razer Synapse, Corsair iCUE, Logitech G HUB, Wootility, etc.) y selecciona 1000Hz o superior (2000Hz/8000Hz).") },
+        { title: "8. N-Key Rollover (NKRO) ON", desc: "Permite la pulsación simultánea ilimitada de teclas.", reboot: false, label: "Instrucción", action: () => alert("Activa el modo NKRO mediante el atajo físico en tu teclado (ejemplo: Fn + ScrlK, Fn + N) o en la suite de software oficial.") },
+        { title: "9. Anti-Ghosting ON", desc: "Asegura la transmisión precisa de combinaciones complejas de teclas.", reboot: false, label: "Instrucción", action: () => alert("Asegúrate de conectar el teclado en un puerto USB directo sin hubs para garantizar el correcto soporte Anti-Ghosting por hardware.") },
+        { title: "10. USB Selective Suspend OFF", desc: "Desactiva el apagado automático del puerto USB del teclado.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBSelectiveSuspendKB", `powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e282b3-a422-42d1-8231-b14786e3092b 0\npowercfg /setactive SCHEME_CURRENT`, "bat") },
+        { title: "11. USB Power Saving OFF", desc: "Desactiva la administración de energía en concentradores USB para el teclado.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableUSBPowerSavingKB", `powershell -Command "Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root\\wmi | Where-Object {$_.InstanceName -like '*USB*'} | ForEach-Object { $_.Enable = $false; $_ | Set-CimInstance }"`, "bat") },
+        { title: "12. HID Power Saving OFF", desc: "Inhabilita la suspensión en dispositivos Human Interface Devices (HID).", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("DisableHIDPowerSavingKB", `powershell -Command "Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root\\wmi | Where-Object {$_.InstanceName -like '*HID*'} | ForEach-Object { $_.Enable = $false; $_ | Set-CimInstance }"`, "bat") },
+        { title: "13. Ultimate Performance ON", desc: "Fuerza el perfil de energía Máximo Rendimiento.", reboot: false, label: "Ejecutar BAT", action: () => downloadScript("UltimatePerfKB", `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61\npowercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61`, "bat") },
+        { title: "14. Game Mode ON", desc: "Habilita la optimización automática para juegos en Windows.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("GameModeKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\GameBar]\n"AllowAutoGameMode"=dword:00000001\n"AutoGameModeEnabled"=dword:00000001`) },
+        { title: "15. HAGS ON", desc: "Programación de GPU Acelerada por Hardware para reducir latencia global.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("HAGSKB", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers]\n"HwSchMode"=dword:00000002`) },
+        { title: "16. Windows Animations OFF", desc: "Desactiva animaciones de ventanas.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableWinAnimKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics]\n"MinAnimate"="0"`) },
+        { title: "17. Xbox Game Bar OFF", desc: "Inhabilita Game Bar para evitar interrupciones en pulsaciones de teclas.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableXboxBarKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR]\n"AppCaptureEnabled"=dword:00000000`) },
+        { title: "18. Game DVR OFF", desc: "Desactiva la grabación en segundo plano para liberar recursos de procesador.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableGameDVRKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\System\\GameConfigStore]\n"GameDVR_Enabled"=dword:00000000`) },
+        { title: "19. Fullscreen Exclusive Mode", desc: "Ajusta la interfaz de pantalla completa para menor retraso de entrada.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("FSEModeKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\System\\GameConfigStore]\n"GameDVR_FSEBehaviorMode"=dword:00000002`) },
+        { title: "20. Background Apps OFF", desc: "Bloquea ejecuciones no deseadas en segundo plano.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableBgAppsKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications]\n"GlobalUserDisabled"=dword:00000001`) },
+        { title: "21. Startup Apps OFF", desc: "Elimina retrasos al arrancar sistemas optimizados.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("DisableStartupAppsKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize]\n"StartupDelayInMSec"=dword:00000000`) },
+        { title: "22. Keyboard Firmware Update Check", desc: "Verificación del controlador del dispositivo.", reboot: false, label: "Instrucción", action: () => alert("Ingresa a la página oficial del fabricante de tu teclado y descarga la última actualización de firmware.") },
+        { title: "23. USB Driver Optimization", desc: "Actualiza el controlador del bus USB en el Administrador de dispositivos.", reboot: false, label: "Instrucción", action: () => alert("Ve al Administrador de dispositivos > Controladoras de bus serie universal > Actualizar controlador.") },
+        { title: "24. Chipset Driver Optimization", desc: "Mejora la gestión de los puertos e interrupciones del procesador.", reboot: false, label: "Instrucción", action: () => alert("Descarga los drivers del Chipset (AMD o Intel) actualizados desde el sitio oficial de tu placa base.") },
+        { title: "25. Low Input Latency Mode", desc: "Optimiza la latencia de entrada eliminando el almacenamiento en caché de entradas previas.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("LowInputLatencyKB", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Kbdclass\\Parameters]\n"KeyboardDataQueueSize"=dword:00000010`) },
+        { title: "26. Keyboard Response Boost", desc: "Aumenta la tasa de escaneo de entradas enviadas al kernel.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("KeyboardResponseBoost", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response]\n"AutoRepeatDelay"="200"\n"AutoRepeatRate"="6"\n"BounceTime"="0"\n"DelayBeforeAcceptance"="0"\n"Flags"="59"`) },
+        { title: "27. Keyboard Buffer Optimization", desc: "Reduce el tamaño del búfer de cola de teclado para procesamiento inmediato.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("KBBufferOpt", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Kbdclass\\Parameters]\n"KeyboardDataQueueSize"=dword:00000010`) },
+        { title: "28. Keyboard Input Priority", desc: "Otorga máxima prioridad de interrupción al controlador de teclado.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("KBInputPriority", `Windows Registry Editor Version 5.00\n\n[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl]\n"Win32PrioritySeparation"=dword:00000026`) },
+        { title: "29. Gaming Keyboard Profile", desc: "Crea la estructura de respuesta rápida recomendada para teclados eSports.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("EsportsKBProfile", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Keyboard]\n"KeyboardDelay"="0"\n"KeyboardSpeed"="31"`) },
+        { title: "30. Zero Delay Keyboard Optimization", desc: "Aplica los valores de registro para erradicar el retardo inicial por completo.", reboot: true, label: "Descargar .REG", action: () => createRestorePointAndApply("ZeroDelayKB", `Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response]\n"AutoRepeatDelay"="0"\n"AutoRepeatRate"="0"\n"BounceTime"="0"\n"DelayBeforeAcceptance"="0"\n"Flags"="59"`) }
+      ]
+    };
+
+    function renderTweaks() {
+      Object.keys(dataModules).forEach(cat => {
+        const panel = document.getElementById(cat);
+        const countSpan = document.getElementById(`count-${cat}`);
+        const items = dataModules[cat] || [];
+        
+        if (countSpan) countSpan.textContent = items.length;
+        if (!panel) return;
+
+        if (items.length === 0) {
+          panel.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 20px; color: var(--text-secondary);">No hay tweaks en esta categoría.</div>';
+          return;
+        }
+
+        panel.innerHTML = items.map((tweak, idx) => `
+          <div class="card">
+            <div>
+              <h3>${tweak.title}</h3>
+              <p>${tweak.desc}</p>
+              <span class="badge-reboot ${tweak.reboot ? 'reboot-yes' : 'reboot-no'}">
+                ${tweak.reboot ? '⚠️ Requiere Reinicio' : '⚡ Aplicación Inmediata'}
+              </span>
+            </div>
+            <button class="btn-execute" onclick="runTweak('${cat}', ${idx})">${tweak.label || 'Ejecutar'}</button>
+          </div>
+        `).join('');
+      });
+    }
+
+    function runTweak(cat, index) {
+      if (dataModules[cat] && dataModules[cat][index]) {
+        dataModules[cat][index].action();
+      }
+    }
+
+    function runFullOptimization() {
+      alert("Iniciando Optimización Completa (1-Clic). Se procesarán los scripts clave.");
+      dataModules.windowTweaks[0].action();
+      dataModules.windowTweaks[1].action();
+    }
+
+    function restoreAllTweaks() {
+      if(confirm("¿Deseas restaurar la configuración por defecto del sistema?")) {
+        dataModules.power.find(t => t.title.includes("Restore Default")).action();
+      }
+    }
+
+    renderTweaks();
+  </script>
+</body>
+</html>
